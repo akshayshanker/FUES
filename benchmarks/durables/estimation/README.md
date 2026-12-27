@@ -138,6 +138,23 @@ poorer CE basins than the 4,160-sample ones, so the `a_max` variants of 29 Sep
 run at the xxl size (`batches/submit_amax_2026-09-29.sh`), against the xxl base
 results 27.618884 (EGM females), 89.421628 (EGM males) and 26.708638 (NEGM females).
 
+## Cobb-Douglas runs, 28 Dec 2026
+
+The Cobb-Douglas job scripts are the separable scripts with three lines changed
+(job name, title comment, `MOD="syntax/cobb_douglas"`), so they stage the
+environment on jobfs, restart in three-iteration segments and accept
+`WALL_SECONDS`, `RUN_ID` and `RESUME` in the same way. The free parameters are
+`beta`, `alpha`, `rho`, `tau` and `theta`.
+
+The first runs use the grid limits of the separable runs at `a_max = 20`:
+`EXTRA_SETTINGS="a_max=20;h_max=10;w_max=25"` (the Cobb-Douglas settings file
+has `a_max = 7.5`, `h_max = 7.5`, `w_max = 12`). The specs are
+`cobb_douglas/estimation/baseline_xlarge_{egm,negm}[_males]_amax20_hmax10[_seed{7,2026}].yaml`,
+each identical to its base spec but for the header line and, for the seed
+variants, `sampling_seed`. `batches/submit_cd_2026-12-28.sh` submits the twelve
+jobs (women and men, EGM and NEGM, CE seeds 42, 7 and 2026), four for each
+seed. Results are filed under `<results>/cobb_douglas/<spec>/est_<run id>/`.
+
 **Recovering a result.** Every job writes
 `<results>/<mod>/<spec>/manifest_est_<run id>.json` (job id, git commit,
 spec, every override, ranks, walltime, purpose) and appends a line to

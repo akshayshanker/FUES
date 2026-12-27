@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased — 2026-12-28 — Cobb-Douglas estimation jobs
+
+The Cobb-Douglas estimation code of 28 Sep 2026 (driver with start-up checks on
+parameter names, discount-factor types, post-estimation tools, Cobb-Douglas
+specs and calibration overlay for men) is merged with the estimation scripts of
+29-30 Sep. The seven Cobb-Douglas job scripts and the separable four-type
+script now stage the Python environment on jobfs and accept `WALL_SECONDS`,
+`RUN_ID` and `RESUME`, as the separable scripts do; the six xlarge and xxl
+Cobb-Douglas scripts differ from their separable twins in three lines. Twelve
+specs `cobb_douglas/estimation/baseline_xlarge_{egm,negm}[_males]_amax20_hmax10[_seed{7,2026}].yaml`
+carry the grid limits of the separable `a_max = 20` runs (`a_max = 20`,
+`h_max = 10`, `w_max = 25`) and three CE seeds;
+`batches/submit_cd_2026-12-28.sh` submits them.
+
 ## Unreleased — 2026-09-29 — asset-ceiling robustness runs
 
 `a_max = 7.5` (= $750k at `normalisation: 1e-5`) lies below the data mean of
