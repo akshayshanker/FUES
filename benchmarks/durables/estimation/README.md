@@ -155,6 +155,24 @@ variants, `sampling_seed`. `batches/submit_cd_2026-12-28.sh` submits the twelve
 jobs (women and men, EGM and NEGM, CE seeds 42, 7 and 2026), four for each
 seed. Results are filed under `<results>/cobb_douglas/<spec>/est_<run id>/`.
 
+## Separable runs with theta free, 28 Dec 2026
+
+One change against the separable `a_max = 20` runs: the terminal-value scale
+`theta`, fixed at 1.3498 in those runs, is a sixth free parameter on
+[1, 100000]. At the estimates of the earlier runs, values of `theta` below
+about 100 leave the simulated profiles to age 59 unchanged, and the objective
+of the female EGM run is lowest near 10,000 among the values tried. The specs
+are `separable/estimation/baseline_xlarge_{egm,negm}[_males]_amax20_theta[_seed{7,2026}].yaml`,
+each identical to its `amax20` base spec but for the header line, the `theta`
+entry and, for the seed variants, `sampling_seed`.
+`batches/submit_sep_theta_2026-12-28.sh` submits the twelve jobs with
+`EXTRA_SETTINGS="a_max=20;w_max=25"`.
+
+A draw with a large `theta` and a small `gamma_c` gives a degenerate solution
+(consumption near zero, assets at the grid limit). Such a draw is scored at a
+large objective or, in the EGM runs, raises in the upper-envelope step and is
+scored at the penalty loss; it runs no longer than an ordinary draw.
+
 **Recovering a result.** Every job writes
 `<results>/<mod>/<spec>/manifest_est_<run id>.json` (job id, git commit,
 spec, every override, ranks, walltime, purpose) and appends a line to

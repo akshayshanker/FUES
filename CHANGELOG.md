@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased — 2026-12-28 — separable runs with theta free
+
+Twelve specs `separable/estimation/baseline_xlarge_{egm,negm}[_males]_amax20_theta[_seed{7,2026}].yaml`
+add the terminal-value scale `theta` (fixed at 1.3498 so far) as a sixth free
+parameter on [1, 100000]; everything else is the `amax20` base spec.
+`batches/submit_sep_theta_2026-12-28.sh` submits them.
+
 ## Unreleased — 2026-12-28 — Cobb-Douglas estimation jobs
 
 The Cobb-Douglas estimation code of 28 Sep 2026 (driver with start-up checks on
