@@ -6,36 +6,34 @@
 # Two data modes:
 #   data_source: selfgen    -> generate "data" by simulating at theta_true (recovery test)
 #   data_source: precomputed -> load from moments.csv (Eggsandbaskets format)
+#
+# Cobb-Douglas version of the separable file of the same name. alpha is the
+# Cobb-Douglas share of non-durable consumption, not the separable utility
+# weight; rho replaces gamma_c and gamma_h as the curvature parameter; theta
+# is estimated because cobb_douglas/calibration/main.yaml notes that the
+# separable value needs recalibration.
 
 estimation:
   free:
     beta:
       bounds: [0.88, 0.99]
-      init: 0.945
     alpha:
       bounds: [0.3, 0.95]
-      init: 0.7
-    gamma_c:
+    rho:
       bounds: [1.2, 6.0]
-      init: 3.5
     tau:
       bounds: [0.04, 0.25]
-      init: 0.12
-
-  # True values (for recovery test — simulate data at these, then estimate)
-  theta_true:
-    beta: 0.945
-    alpha: 0.7
-    gamma_c: 3.5
-    tau: 0.12
+    theta:
+      bounds: [0.5, 3.0]        # terminal-value weight (calibrated 1.3498)
 
   method: cross-entropy
   method_options:
-    n_samples: 48
-    n_elite: 10
+    n_samples: 520
+    n_elite: 20
     max_iter: 200
-    tol: 1e-3
-    seed: 42
+    tol: 1e-9
+    sampling_seed: 42           # RNG for CE parameter draws (which thetas to try)
+    simulation_seed: 99         # RNG for model simulation shocks (CRN — same for all thetas)
     noise_fraction: 0.10        # 10% uniform draws for exploration
     alpha_smooth: 0.6           # blend elite with previous (prevents spurious convergence)
 
@@ -45,7 +43,7 @@ estimation:
   # These MUST be distinct on HPC. Can be the same for local development.
   # {user} is expanded from $USER at runtime.
   scratch_dir: /scratch/tp66/{user}/durables_est
-  results_dir: results/durables/estimation
+  results_dir: /g/data/tp66/results/durables/estimation
 
   # --- Save verbosity ---
   save_nests: none              # none | elite | all — which .nst files to save per iteration
@@ -115,9 +113,6 @@ moments:
       - c                              # consumption persistence
       - a                              # financial wealth persistence
       - h                              # housing stock persistence (~ autocorr_wealth_real)
-    # Discrete choice: keeper (0) vs adjuster (1)
-    branch_fractions:
-      - discrete                       # fraction adjusting, by age group
     conditional:
       discrete:
         0:                             # keeper branch
@@ -142,7 +137,7 @@ moments:
     - key: av_wealth_real_14_0
       stat: mean
       var: h                           # wealth_real = housing stock
-    - key: av_fin_assets_14_0
+    - key: av_a_tot_14_0
       stat: mean
       var: a                           # fin_assets = financial assets
 
@@ -153,7 +148,7 @@ moments:
     - key: sd_wealth_real_14_0
       stat: sd
       var: h
-    - key: sd_fin_assets_14_0
+    - key: sd_a_tot_14_0
       stat: sd
       var: a
 
