@@ -173,6 +173,31 @@ A draw with a large `theta` and a small `gamma_c` gives a degenerate solution
 large objective or, in the EGM runs, raises in the upper-envelope step and is
 scored at the penalty loss; it runs no longer than an ordinary draw.
 
+## Cobb-Douglas runs with the housing floor free, 29 Dec 2026
+
+In the Cobb-Douglas runs of 28 Dec the six women's estimates of `tau` lie at
+the upper limit 0.25 of its search range, and four of the six estimates of
+`theta` lie within 0.04 of its upper limit 3.0. At the estimate of the EGM run
+with CE seed 7 the model's mean housing at ages 25 to 29 is 2.9 times the
+data. The specs
+`cobb_douglas/estimation/baseline_xlarge_{egm,negm}_amax20_hmax10_hfloor[_seed{7,2026}].yaml`
+make three changes against the women's specs of 28 Dec. The housing floor
+`d_ubar` of the utility function is a sixth free parameter on [0.001, 0.5];
+one model unit is AUD 100,000, so the floor is at most AUD 50,000. `theta` is
+searched on [0.5, 300] and `tau` on [0.04, 0.5]. The specs with `wide` in
+place of `hfloor` make the two range changes only and keep `d_ubar` at 0.001.
+`batches/submit_cd_hfloor_2026-12-29.sh` submits either set of six jobs (EGM
+and NEGM, CE seeds 42, 7 and 2026) with
+`EXTRA_SETTINGS="a_max=20;h_max=10;w_max=25"`.
+
+At extreme values the EGM solution can raise an error (`ValueError: negative
+dimensions not allowed`), for example at `alpha = 0.95` or at `rho = 1.2`
+with `theta = 300` and `tau = 0.5`; the driver scores such a draw at the
+penalty loss. The NEGM objective at those points is 37 or more, against
+20 to 23 at the best tested points. Where `rho` is at most 2 and `theta` is at least
+200 the EGM and NEGM objectives can differ (by 5.1 at one tested point), so an
+estimate is evaluated under the other method before it is read as a fit.
+
 **Recovering a result.** Every job writes
 `<results>/<mod>/<spec>/manifest_est_<run id>.json` (job id, git commit,
 spec, every override, ranks, walltime, purpose) and appends a line to

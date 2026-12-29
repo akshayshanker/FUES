@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased — 2026-12-29 — Cobb-Douglas runs with the housing floor free
+
+Six specs `cobb_douglas/estimation/baseline_xlarge_{egm,negm}_amax20_hmax10_hfloor[_seed{7,2026}].yaml`
+add the housing floor `d_ubar` of the Cobb-Douglas utility as a sixth free
+parameter on [0.001, 0.5] (at most AUD 50,000) and widen the search ranges of
+`theta` to [0.5, 300] and of `tau` to [0.04, 0.5]. Six specs with `wide` in
+place of `hfloor` widen the two ranges only. Everything else is the women's
+`amax20_hmax10` spec. `batches/submit_cd_hfloor_2026-12-29.sh` submits either set.
+
 ## Unreleased — 2026-12-28 — separable runs with theta free
 
 Twelve specs `separable/estimation/baseline_xlarge_{egm,negm}[_males]_amax20_theta[_seed{7,2026}].yaml`
